@@ -1,0 +1,230 @@
+/* General Reset and Base Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333; /* Texto principal oscuro */
+    background-color: #ffffff; /* Fondo blanco */
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: #C62828; /* Rojo Oscuro (Accent Color) */
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2.2em;
+    border-bottom: 3px solid #C62828; /* Línea de acento roja */
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+ul {
+    list-style: disc;
+    margin-left: 20px;
+}
+
+/* Header/Footer Styles */
+header {
+    background-color: #C62828; /* Rojo primario */
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para resaltar */
+}
+
+header h1 {
+    color: white;
+    font-size: 2.8em;
+    margin-bottom: 5px;
+}
+
+header p {
+    margin: 5px 0;
+    font-size: 1.1em;
+}
+
+.authors {
+    font-style: italic;
+    font-size: 0.9em;
+    margin-top: 15px !important;
+}
+
+footer {
+    background-color: #333; /* Gris oscuro para el footer */
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+}
+
+/* Main Content Layout */
+main {
+    padding: 20px;
+}
+
+.section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 40px;
+    background-color: white;
+    border-radius: 8px;
+    /* Box-shadow más sutil */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+}
+
+.alt-background {
+    background-color: #f7f7f7; /* Gris muy claro para secciones alternas */
+}
+
+/* Content Layout (Text and Image) */
+.content-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.reverse-layout {
+    flex-direction: row-reverse;
+}
+
+.text-content {
+    flex: 1;
+}
+
+.image-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.image-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #ddd; /* Borde sutil a las imágenes */
+}
+
+.nota {
+    background-color: #fff8e1; /* Amarillo muy claro para notas */
+    border-left: 5px solid #ffc107;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 0.95em;
+}
+
+/* Strategy Boxes */
+.strategy-container {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.strategy-box {
+    flex: 1;
+    padding: 20px;
+    border: 1px solid #ffcccb; /* Borde muy claro rojo */
+    border-radius: 6px;
+    background-color: #fff0f0; /* Fondo muy claro rojo */
+}
+
+.strategy-box h3 {
+    color: #D32F2F; /* Rojo un poco más claro */
+    margin-top: 0;
+}
+
+/* Infrastructure Details */
+.infra-title {
+    margin-top: 40px;
+    color: #C62828;
+}
+
+.infra-details {
+    display: flex;
+    gap: 40px;
+}
+
+.color-coded-list, .additional-infra {
+    flex: 1;
+    padding: 15px;
+    border-left: 4px solid #C62828; /* Línea de acento roja */
+    background-color: #fcfcfc;
+}
+
+.color-dot {
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+/* Colores de Residuos (Manteniendo el significado ambiental) */
+.green-dot { background-color: #4CAF50; } /* Orgánicos */
+.blue-dot { background-color: #2196F3; } /* Reciclables */
+.grey-dot { background-color: #9E9E9E; } /* No Reciclables */
+
+/* Survey Section */
+.survey-section {
+    border: 2px dashed #C62828; /* Borde rojo punteado */
+    background-color: #fff0f0; /* Fondo muy claro rojo */
+}
+
+.survey-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.survey-form label {
+    font-weight: bold;
+    margin-top: 10px;
+    color: #333;
+}
+
+.survey-form input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.survey-form input[type="radio"] {
+    margin-right: 5px;
+}
+
+.survey-form button {
+    background-color: #C62828; /* Botón rojo */
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+.survey-form button:hover {
+    background-color: #D32F2F; /* Rojo más claro al pasar el mouse */
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 900px) {
+    .content-wrapper, .strategy-container {
+        flex-direction: column;
+    }
+
+    .reverse-layout {
+        flex-direction: column; 
+    }
+
+    .infra-details {
+        flex-direction: column;
+    }
+}

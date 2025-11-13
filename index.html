@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Manejo de Residuos – Área de Gastronomía | INACAP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Paleta de Colores - Inspirada en la Naturaleza y Sustentabilidad */
+        :root {
+            --primary-green: #2E8B57; /* Verde esmeralda/bosque para destacar */
+            --secondary-green: #6B8E23; /* Verde oliva/tierra */
+            --tertiary-blue: #4682B4; /* Azul acero, tonos de agua */
+            --dark-text: #36454F; /* Gris carbón para texto principal y fondos oscuros */
+            --light-bg: #F0F8F0; /* Fondo muy claro, casi blanco verdoso */
+            --medium-bg: #E0EADD; /* Fondo alternativo suave */
+            --white: #FFFFFF;
+            --accent-ochre: #DAA520; /* Ocre para acentos o advertencias */
+            
+            /* Colores específicos para contenedores de residuos */
+            --green-org: #3CB371; /* Verde medio para orgánicos */
+            --blue-rec: #1E90FF; /* Azul brillante para reciclables */
+            --grey-no: #808080; /* Gris para no reciclables */
+        }
+
+        /* Estilos Generales */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--light-bg); /* Fondo general más suave */
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: 900;
+            color: var(--white); /* Título principal en blanco */
+        }
+
+        h2 {
+            font-size: 1.8em;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-green); /* Subrayado temático verde */
+            margin-bottom: 20px;
+            color: var(--primary-green); /* Títulos de sección en verde */
+        }
+
+        .section {
+            padding: 40px 5%;
+            border-bottom: 1px solid var(--medium-bg);
+        }
+
+        /* HEADER - Estilo con tono ecológico */
+        header {
+            background-color: var(--primary-green); /* Fondo verde principal */
+            color: var(--white);
+            padding: 20px 5%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content p {
+            font-size: 1.1em;
+            margin: 5px 0;
+            font-weight: 300;
+        }
+
+        .authors {
+            font-weight: 400;
+            margin-top: 10px !important;
+        }
+
+        /* NAVEGACIÓN - Menú de Atajos (TOC) */
+        #navbar {
+            background-color: var(--dark-text); /* Fondo oscuro */
+            padding: 10px 5%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            /* Opcional: Para mantenerla fija al hacer scroll */
+            /* position: sticky; 
+            top: 0; 
+            z-index: 1000; */
+        }
+
+        #navbar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: space-around;
+        }
+
+        #navbar li {
+            margin: 0 10px;
+        }
+
+        #navbar a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.95em;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;
+            white-space: nowrap;
+        }
+
+        /* ESTILO CLAVE MODIFICADO: Usa el verde principal al pasar el mouse */
+        #navbar a:hover {
+            background-color: var(--primary-green); 
+            color: var(--white);
+        }
+
+        /* Ajustes para el efecto de scroll-padding para que el título no quede tapado por la navbar */
+        :target {
+            padding-top: 60px; 
+            margin-top: -60px;
+        }
+
+        /* Visión del Proyecto (Nueva Sección) */
+        #vision {
+            text-align: center;
+            background-color: var(--medium-bg);
+            padding: 50px 5%;
+            border-bottom: 1px solid var(--light-bg);
+        }
+
+        #vision h2 {
+            border-bottom: none; 
+            margin-bottom: 15px;
+            color: var(--dark-text); 
+        }
+
+        #vision p {
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            color: var(--dark-text);
+        }
+
+        #vision .vision-image {
+            max-width: 80%; /* Ajuste para que no sea demasiado grande */
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            display: block; /* Centrar la imagen */
+            margin: 0 auto;
+        }
+
+
+        /* LAYOUT GENERAL DE SECCIONES */
+        .content-wrapper {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .text-content {
+            flex: 2;
+        }
+
+        .image-content {
+            flex: 1;
+            text-align: center;
+        }
+
+        .image-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Fondo alternativo para contraste */
+        .alt-background {
+            background-color: var(--medium-bg); /* Fondo alternativo más verdoso/tierra */
+        }
+
+        /* LISTAS Y NOTAS */
+        ul {
+            padding-left: 20px;
+        }
+
+        .nota {
+            background-color: #FDFCEF; /* Fondo crema muy claro */
+            border-left: 5px solid var(--accent-ochre); /* Línea ocre para destacar */
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            color: var(--dark-text);
+        }
+        
+        /* PLAN DE ACCIÓN */
+        .strategy-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .strategy-box {
+            flex: 1;
+            padding: 20px;
+            border: 1px solid var(--medium-bg);
+            border-top: 4px solid var(--primary-green); /* Línea verde destacada */
+            border-radius: 4px;
+            background-color: var(--white);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .strategy-box h3 {
+            color: var(--secondary-green); /* Títulos de caja en un verde secundario */
+        }
+
+        /* INFRAESTRUCTURA (Contenedores) */
+        .infra-title {
+            color: var(--dark-text);
+            margin-top: 40px;
+            font-size: 1.5em;
+        }
+
+        .infra-details {
+            display: flex;
+            gap: 40px;
+        }
+
+        .color-coded-list, .additional-infra {
+            flex: 1;
+        }
+
+        .color-dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .green-dot { background-color: var(--green-org); }
+        .blue-dot { background-color: var(--blue-rec); }
+        .grey-dot { background-color: var(--grey-no); }
+
+        /* ENCUESTA */
+        .survey-section {
+            background-color: var(--dark-text); /* Fondo gris oscuro para la encuesta */
+            color: var(--white);
+        }
+        
+        .survey-section h2, .survey-section h3 {
+            color: var(--white);
+            border-bottom-color: var(--secondary-green); /* Línea de título en verde secundario */
+        }
+
+        .survey-form {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            color: var(--dark-text);
+        }
+
+        .survey-form label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .survey-form input[type="text"] {
+            width: 98%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        .survey-form input[type="radio"] {
+            margin-right: 5px;
+        }
+
+        .survey-form button {
+            background-color: var(--primary-green); /* Botón en verde principal */
+            color: var(--white);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: 700;
+            transition: background-color 0.3s ease;
+        }
+
+        .survey-form button:hover {
+            background-color: var(--secondary-green); /* Cambio de tono al pasar el mouse */
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark-text); /* Fondo oscuro para el footer */
+            color: var(--light-bg);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+        
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* Adaptación a pantallas pequeñas */
+        @media (max-width: 768px) {
+            .content-wrapper, .strategy-container, .infra-details {
+                flex-direction: column;
+            }
+
+            .strategy-box {
+                width: 100%;
+            }
+            #navbar a {
+                padding: 5px 5px; /* Menor padding para pantallas pequeñas */
+                font-size: 0.8em;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Plan de Manejo de Residuos – Área de Gastronomía</h1>
+            <p>▫️Ingeniería en Medio Ambiente y Sustentabilidad - Gestión de Residuos</p>
+            <p class="authors">▫️Integrantes: Fernanda Bustos, Lindsay Carrera, Matías Azocar, Carolina Corona </p>
+            <p>▫️Docente: Giovanni Pini </p>
+        </div>
+    </header>
+
+    <nav id="navbar">
+        <ul>
+            <li><a href="#vision">Visión</a></li>
+            <li><a href="#introduccion">Objetivos</a></li>
+            <li><a href="#diagnostico">Clasificación</a></li>
+            <li><a href="#plan-accion">Plan de Acción</a></li>
+            <li><a href="#jerarquia">Sustentabilidad</a></li>
+            <li><a href="#encuesta">Encuesta</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        
+        <section id="vision" class="section">
+            <h2>Nuestra Visión: Un INACAP Sustentable 🌿</h2>
+            <p>El objetivo a futuro es transformar la gestión de residuos del Área de Gastronomía, aspirando a un modelo innovador y eficiente. Visualizamos un sistema donde la separación y valorización de desechos es parte integral de nuestra cultura, como lo ilustra la siguiente imagen de un centro de reciclaje moderno en un entorno educativo, con contenedores claramente identificados y paneles solares que representan una gestión energética eficiente.</p>
+            <img src="vision_reciclaje_inacap.png" alt="Visión de un moderno centro de reciclaje en INACAP." class="vision-image">
+        </section>
+
+        <section id="introduccion" class="section">
+            <h2>El Problema y los Objetivos 🎯</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <p>El manejo adecuado de los residuos en instituciones educativas es esencial para reducir los impactos ambientales y promover la sustentabilidad. En el área de Gastronomía de INACAP, las actividades prácticas generan una cantidad considerable de desechos, principalmente orgánicos.</p>
+                    <p>Este plan busca establecer estrategias concretas para la separación, recolección, disposición y eventual aprovechamiento de los residuos.</p>
+                    <h3>Objetivos Principales:</h3>
+                    <ul>
+                        <li>Mejorar la gestión interna y externa de los residuos.</li>
+                        <li>Fomentar la educación ambiental en la comunidad académica.</li>
+                        <li>Cumplir con las normativas sanitarias correspondientes.</li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                    <img src="imagen-cocina.jpg" alt="Área de Gastronomía con contenedores de reciclaje.">
+                </div>
+            </div>
+        </section>
+
+        <section id="diagnostico" class="section alt-background">
+            <h2>Clasificación de los Residuos Generados ♻️</h2>
+            <div class="content-wrapper reverse-layout">
+                <div class="image-content">
+                    <img src="imagen-residuos-varios.jpg" alt="Diferentes tipos de residuos listos para su clasificación.">
+                </div>
+                <div class="text-content">
+                    <p>Los residuos generados se clasifican principalmente en:</p>
+                    <h3>Orgánicos (Mayor Volumen)</h3>
+                    <ul>
+                        <li>Restos de alimentos: carnes, verduras, frutas, pan, lácteos y pastelería.</li>
+                        <li>Aceites y grasas usados.</li>
+                    </ul>
+                    <h3>No Orgánicos (Reciclables)</h3>
+                    <ul>
+                        <li>Envases y embalajes: plásticos, cartones, aluminio.</li>
+                    </ul>
+                    <p class="nota">**Dato Clave:** Actualmente, gran parte de los desechos orgánicos son desechados a diario y terminan en la eliminación debido a restricciones sanitarias. Existe un proyecto piloto de compostaje solo para residuos vegetales.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="plan-accion" class="section">
+            <h2>Plan de Acción: Estrategias e Infraestructura 🛠️</h2>
+
+            <div class="strategy-container">
+                <div class="strategy-box">
+                    <h3>Estrategia Interna</h3>
+                    <ul>
+                        <li>Separación en origen: Contenedores diferenciados (Orgánicos, Reciclables, No Reciclables).</li>
+                        <li>Capacitación: Talleres a estudiantes y docentes sobre separación, higiene y reducción de desperdicio alimentario.</li>
+                        <li>Acopio y Señalética: Área de acopio con limpieza diaria y carteles visibles.</li>
+                    </ul>
+                </div>
+                <div class="strategy-box">
+                    <h3>Estrategia Externa</h3>
+                    <ul>
+                        <li>Coordinación con empresas autorizadas para el retiro y tratamiento de residuos orgánicos o aceites usados.</li>
+                        <li>Establecer convenios para el aprovechamiento de residuos vegetales mediante compostaje.</li>
+                        <li>Asegurar el transporte seguro hasta el destino final.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="infra-title">Infraestructura Propuesta</h3>
+            <div class="infra-details">
+                <div class="color-coded-list">
+                    <h4>Contenedores Diferenciados:</h4>
+                    <p><span class="color-dot green-dot"></span> Verde: Residuos Orgánicos / Compostables</p>
+                    <p><span class="color-dot blue-dot"></span> Azul: Reciclables (Plásticos, Cartones, Papel)</p>
+                    <p><span class="color-dot grey-dot"></span> Gris: Residuos No Reciclables o Contaminados</p>
+                </div>
+                <div class="additional-infra">
+                    <h4>Otros Elementos:</h4>
+                    <p>✔️ Compostera Piloto para residuos vegetales como frutas y verduras.</p>
+                    <p>✔️ Zona de Acopio ventilada y con piso lavable.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="jerarquia" class="section alt-background">
+            <h2>La Pirámide de la Sustentabilidad 📈</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <p>La jerarquía de gestión de residuos establece un orden de prioridad, orientando las acciones hacia la reducción antes que la eliminación.</p>
+                    <ol>
+                        <li>Prevención: Evitar la generación desde el origen (ej. planificación eficiente de porciones).</li>
+                        <li>Reutilización: Uso repetido de materiales no contaminados (ej. envases para almacenamiento).</li>
+                        <li>Reciclaje: Transformación de envases y embalajes.</li>
+                        <li>Valorización: Aprovechamiento indirecto (ej. compostaje).</li>
+                        <li>Eliminación: Última alternativa (rellenos sanitarios).</li>
+                    </ol>
+                </div>
+                <div class="image-content">
+                    <img src="imagen-piramide-jerarquia.png" alt="Diagrama de la Pirámide de Gestión de Residuos.">
+                </div>
+            </div>
+        </section>
+
+        <section id="encuesta" class="section survey-section">
+            <h2>¡Participa y Ayúdanos a Mejorar el Plan! 📢</h2>
+            <p>Tus respuestas son fundamentales para evaluar la viabilidad y el impacto de este plan en la comunidad académica. Por favor, tómate unos minutos para completarlas.</p>
+            
+            <form action="#" method="POST" class="survey-form">
+                
+                <h3>1. Contexto General</h3>
+                <label>¿Cuál es el propósito principal del Plan?</label>
+                <input type="radio" name="p1" value="A"> Reducir el impacto ambiental
+                <input type="radio" name="p1" value="B"> Mejorar la gestión
+                <input type="radio" name="p1" value="C"> Ambas (Correcta: D. Todas las anteriores)
+
+                <h3>2. Tipos de Residuos</h3>
+                <label for="residuos">Menciona un tipo de residuo orgánico generado:</label>
+                <input type="text" id="residuos" name="residuos" required>
+
+                <label>¿Actualmente se reciclan los envases y embalajes de forma formal en el área?</label>
+                <input type="radio" name="p3" value="si"> Sí
+                <input type="radio" name="p3" value="no" checked> No 
+
+                <h3>3. Infraestructura y Gestión</h3>
+                <label>¿Qué color de contenedor se propone para los Residuos Reciclables?</label>
+                <input type="text" name="p4" placeholder="Ej: Verde, Azul, Gris" required>
+
+                <label>¿Con quién se debe coordinar el Manejo Externo de aceites usados?</label>
+                <input type="text" name="p5" placeholder="Ej: Municipalidad, Empresas externas" required>
+
+                <button type="submit">Enviar Encuesta</button>
+            </form>
+            </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Plan de Manejo de Residuos - INACAP</p>
+        <p>El desafío principal es avanzar desde la eliminación hacia la prevención y valorización.</p>
+    </footer>
+
+</body>
+</html>
